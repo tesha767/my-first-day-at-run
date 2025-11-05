@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Form - Redeemer’s University</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      color: #ffd700;
+    }
+    main {
+      max-width: 800px;
+      background: white;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    h2, h3 {
+      color: #4b0082;
+      border-bottom: 2px solid #4b0082;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    form {
+      background-color: #fafafa;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input[type="checkbox"] {
+      margin-right: 0.5rem;
+    }
+    input[type="submit"] {
+      background-color: #4b0082;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #360063;
+    }
+    footer {
+      text-align: center;
+      color: white;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Student Information Form</h1>
+    <nav>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About Me</a> |
+      <a href="form.html">Form</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Student Details</h2>
+    <form id="studentForm" action="#" method="post">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="matric">Matric No:</label>
+      <input type="text" id="matric" name="matric" placeholder="e.g. RUN/CYB/24/17287" required>
+
+      <label for="gender">Gender:</label>
+      <select id="gender" name="gender" required>
+        <option value="">--Select Gender--</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <label for="state">State of Origin:</label>
+      <input type="text" id="state" name="state" placeholder="Enter your state" required>
+
+      <label for="dept">Department:</label>
+      <input type="text" id="dept" name="dept" placeholder="Enter your department" required>
+
+      <h3>Favourite Courses (Select up to 3)</h3>
+
+      <input type="checkbox" id="ift293" name="courses" value="IFT 293"><label for="ift293">IFT 293</label><br>
+      <input type="checkbox" id="cyb201" name="courses" value="CYB 201"><label for="cyb201">CYB 201</label><br>
+      <input type="checkbox" id="sen201" name="courses" value="SEN 201"><label for="sen201">SEN 201</label><br>
+      <input type="checkbox" id="cyb203" name="courses" value="CYB 203"><label for="cyb203">CYB 203</label><br>
+      <input type="checkbox" id="fic201" name="courses" value="FIC 201"><label for="fic201">FIC 201</label><br>
+      <input type="checkbox" id="csc203" name="courses" value="CSC 203"><label for="csc203">CSC 203</label><br><br>
+
+      <input type="submit" value="Submit">
+    </form>
+  </main>
+
+  <footer>
+    &copy; 2025 Adeleke Favour Ayotunde | Redeemer’s University
+  </footer>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const max = 3;
+    checkboxes.forEach(chk => {
+      chk.addEventListener('change', () => {
+        const checked = document.querySelectorAll('input[type="checkbox"]:checked');
+        if (checked.length > max) {
+          chk.checked = false;
+          alert('You can only select up to 3 favourite courses.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
